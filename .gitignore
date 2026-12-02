@@ -1,0 +1,25 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+# packaging output (built by packaging\build_installer.bat)
+packaging/build/
+packaging/dist/
+packaging/models/
+packaging/output/
+
+# never publish personal / local files
+*.log
+*.db
+*.sqlite*
+*.exe
+*.env
+.env*
+config.json
+secrets*
+*.key
+*.pem
+.claude/
+.vscode/
+Thumbs.db
+desktop.ini

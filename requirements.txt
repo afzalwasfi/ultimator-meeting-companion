@@ -1,0 +1,26 @@
+# Web server + UI window
+fastapi>=0.110
+uvicorn>=0.29
+websockets>=12
+pywebview>=5.0
+
+# Audio capture (WASAPI loopback = hear meeting audio without joining)
+PyAudioWPatch>=0.2.12
+numpy>=1.26
+scipy>=1.11
+
+# Local speech-to-text
+faster-whisper>=1.0
+
+# Local embeddings for meeting memory
+fastembed>=0.3
+
+# AI providers (pick any account in the app)
+anthropic>=0.40
+openai>=1.50
+google-genai>=1.0
+
+# Misc
+keyring>=24      # stores API keys in Windows Credential Manager
+pynput>=1.7      # global hotkeys
+pypdf>=4.0       # import PDF docs into memory

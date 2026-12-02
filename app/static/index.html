@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ultimator Meeting Companion</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Icon sprite (Lucide, outline 2px). Icons are decorative: every control also has a text name. -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect width="14" height="14" x="5" y="5" rx="2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z"/><path d="m21.9 2.1-11 11"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8L2 21.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.9 15.5a2 2 0 0 0-1.4-1.4L2.4 12.5a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/></symbol>
+  </svg>
+
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="topbar">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" role="tab" id="tabbtn-live" data-tab="live" aria-selected="true" aria-controls="tab-live">Live</button>
+      <button class="tab" role="tab" id="tabbtn-memory" data-tab="memory" aria-selected="false" aria-controls="tab-memory" tabindex="-1">Memory</button>
+      <button class="tab" role="tab" id="tabbtn-settings" data-tab="settings" aria-selected="false" aria-controls="tab-settings" tabindex="-1">Settings</button>
+    </div>
+    <label class="sr-only" for="accountSelect">AI account used for answers</label>
+    <select id="accountSelect" class="account-select" title="AI account used for answers"></select>
+  </header>
+
+  <!-- ================= LIVE ================= -->
+  <main id="tab-live" class="panel active" role="tabpanel" aria-labelledby="tabbtn-live">
+    <section class="session" aria-label="Meeting controls">
+      <div class="session-row">
+        <label class="sr-only" for="meetingTitle">Meeting name (optional)</label>
+        <input id="meetingTitle" placeholder="Meeting name (optional)">
+        <button id="startBtn" class="btn btn-primary">
+          <svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span>Start listening</span>
+        </button>
+      </div>
+      <div class="session-row mode-row">
+        <div class="mode-switch" role="radiogroup" aria-label="Mode">
+          <label title="I'm the candidate: polished answers, STAR for behavioral questions">
+            <input type="radio" name="mode" value="interview">
+            <svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg>Interview
+          </label>
+          <label title="Everyday chats and calls: short, natural replies">
+            <input type="radio" name="mode" value="casual">
+            <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Casual
+          </label>
+        </div>
+        <span id="modeHint" class="mode-hint"></span>
+      </div>
+      <div class="session-row meta-row">
+        <span id="livePill" class="pill" data-state="idle">
+          <span class="dot" aria-hidden="true"></span><span id="liveLabel">Idle</span>
+          <span id="timer" class="mono">00:00</span>
+        </span>
+        <div class="meters" aria-hidden="true">
+          <span class="meter-label">Them</span><span class="bar"><i id="lvlThem"></i></span>
+          <span class="meter-label">Me</span><span class="bar"><i id="lvlMe"></i></span>
+        </div>
+        <label class="switch" title="Suggest answers automatically when someone asks a question">
+          <input type="checkbox" id="autoAnswer" role="switch"><span class="track" aria-hidden="true"></span>Auto
+        </label>
+      </div>
+      <p id="status" class="status" role="status">Idle</p>
+    </section>
+
+    <section id="answers" class="answers" aria-label="Suggested answers">
+      <div class="empty" id="answersEmpty">
+        <svg class="ic ic-lg" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        <p class="empty-title">Answers appear here</p>
+        <p class="empty-text">With <b>Auto</b> on, questions are detected as they're asked. Press
+          <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> anytime to answer what was just said.</p>
+      </div>
+    </section>
+
+    <section id="transcriptBox" class="transcript-box" aria-label="Live transcript">
+      <button type="button" id="transcriptToggle" class="transcript-head" aria-expanded="true" aria-controls="transcript">
+        <span>Transcript <span id="lineCount" class="count"></span></span>
+        <svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <div id="transcript" class="transcript" tabindex="0" aria-label="Transcript lines"></div>
+    </section>
+
+    <form id="askForm" class="ask" aria-label="Ask the copilot">
+      <label class="sr-only" for="askInput">Ask anything about this or past meetings</label>
+      <input id="askInput" placeholder="Ask anything…" autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-icon" aria-label="Ask">
+        <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>
+      </button>
+      <button type="button" id="answerNowBtn" class="btn btn-icon btn-accent" aria-label="Answer what was just asked (Ctrl+Alt+Space)" title="Answer what was just asked (Ctrl+Alt+Space)">
+        <svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>
+      </button>
+    </form>
+  </main>
+
+  <!-- ================= MEMORY ================= -->
+  <main id="tab-memory" class="panel" role="tabpanel" aria-labelledby="tabbtn-memory" hidden>
+    <section class="card">
+      <h2>Teach it about you</h2>
+      <p class="hint">Product sheets, pricing, bios, FAQs. Stored and searched only on this PC.</p>
+      <div class="row">
+        <label class="btn" tabindex="0" role="button" id="uploadLabel">
+          <svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Upload file
+          <input type="file" id="docFile" accept=".txt,.md,.pdf,.csv,.json" multiple hidden>
+        </label>
+        <button id="addNoteBtn" class="btn" aria-expanded="false" aria-controls="noteForm">
+          <svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Add note
+        </button>
+      </div>
+      <div id="noteForm" class="hidden stack inset">
+        <label>Title <input id="noteName" placeholder="e.g. Pricing 2026"></label>
+        <label>Note <textarea id="noteText" rows="5" placeholder="Anything the copilot should know…"></textarea></label>
+        <div class="row"><button id="saveNoteBtn" class="btn btn-primary">Save note</button></div>
+      </div>
+      <ul id="docList" class="list" aria-label="Notes and documents"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Past meetings</h2>
+      <ul id="meetingList" class="list" aria-label="Past meetings"></ul>
+    </section>
+
+    <section id="meetingDetail" class="card hidden" aria-labelledby="mdTitle">
+      <div class="row spread">
+        <h2 id="mdTitle" tabindex="-1"></h2>
+        <div class="row nowrap">
+          <button id="mdEdit" class="btn btn-ghost btn-icon" aria-label="Edit title and summary" title="Edit title and summary">
+            <svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>
+          </button>
+          <button id="mdClose" class="btn btn-ghost btn-icon" aria-label="Close meeting details" title="Close">
+            <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+        </div>
+      </div>
+      <p id="mdMeta" class="hint"></p>
+      <div id="mdSummary" class="md"></div>
+      <form id="mdEditForm" class="hidden stack inset" aria-label="Edit meeting">
+        <label>Title <input id="mdEditTitle" required maxlength="200"></label>
+        <label>Summary <textarea id="mdEditSummary" rows="10" placeholder="Meeting summary (Markdown: - bullets, **bold**)"></textarea></label>
+        <div class="row">
+          <button type="submit" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Save</button>
+          <button type="button" id="mdEditCancel" class="btn btn-ghost">Cancel</button>
+        </div>
+      </form>
+      <p class="hint edit-hint">Use the <svg class="ic ic-inline" aria-hidden="true"><use href="#i-pencil"/></svg> and <svg class="ic ic-inline" aria-hidden="true"><use href="#i-trash"/></svg> buttons to fix or remove anything. The AI uses your edited version from now on.</p>
+      <details id="mdQaBox"><summary>Q&amp;A during meeting <span id="mdQaCount" class="hint-inline"></span></summary><div id="mdQa" class="stack"></div></details>
+      <details id="mdTranscriptBox"><summary>Full transcript <span id="mdTxCount" class="hint-inline"></span></summary><div id="mdTranscript" class="transcript edit-list"></div></details>
+      <div class="row">
+        <button id="mdResummarize" class="btn"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Re-summarize</button>
+        <button id="mdDelete" class="btn btn-danger"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Delete</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SETTINGS ================= -->
+  <main id="tab-settings" class="panel" role="tabpanel" aria-labelledby="tabbtn-settings" hidden>
+    <section class="card">
+      <h2>AI accounts</h2>
+      <p class="hint">Claude, ChatGPT, Gemini, or any OpenAI-compatible endpoint. The selected account answers. Keys are kept in Windows Credential Manager.</p>
+      <ul id="accountList" class="list" aria-label="AI accounts"></ul>
+      <button id="addAccountBtn" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Add account</button>
+
+      <form id="accountForm" class="hidden stack inset" aria-label="Account details">
+        <input type="hidden" id="accId">
+        <label>Provider <select id="accProvider"></select></label>
+        <label>Name <input id="accLabel" placeholder="e.g. Claude – work"></label>
+        <label>API key <input id="accKey" type="password" placeholder="Paste key (leave empty to keep the saved one)" autocomplete="off"></label>
+        <label id="accBaseWrap" class="hidden">Base URL <input id="accBase" placeholder="http://localhost:11434/v1"></label>
+        <div class="field">
+          <label for="accModel">Model <span class="hint-inline">picked automatically when you paste a key</span></label>
+          <div class="row">
+            <input id="accModel" list="modelOptions" placeholder="Auto">
+            <button type="button" id="loadModelsBtn" class="btn">Find working model</button>
+          </div>
+          <datalist id="modelOptions"></datalist>
+        </div>
+        <input type="hidden" id="accWorking">
+        <p id="accHint" class="hint" role="status"></p>
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Save account</button>
+          <button type="button" id="accCancel" class="btn btn-ghost">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card stack">
+      <h2>About you</h2>
+      <label>Profile <span class="hint-inline">role, experience, company, goals — used in every answer</span>
+        <textarea id="setProfile" rows="5" placeholder="I'm a … with 5 years in … I've worked on … My strengths are …"></textarea>
+      </label>
+      <p class="hint">Preparing for an interview? Add your résumé and the job description in <b>Memory → Add note</b> so answers use your real experience.</p>
+      <label><span class="label-icon"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg>Interview answer style</span>
+        <textarea id="setStyleInterview" rows="3"></textarea>
+      </label>
+      <label><span class="label-icon"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Casual answer style</span>
+        <textarea id="setStyleCasual" rows="3"></textarea>
+      </label>
+      <label>Vocabulary <span class="hint-inline">names &amp; jargon, helps transcription</span>
+        <input id="setVocab" placeholder="Acme, Kubernetes, Priya, ARR">
+      </label>
+    </section>
+
+    <section class="card stack">
+      <h2>Listening</h2>
+      <label class="check"><input type="checkbox" id="setSystem"> Capture meeting audio (what others say)</label>
+      <label class="check"><input type="checkbox" id="setMic"> Capture my microphone</label>
+      <label>Microphone <select id="setMicDevice"></select></label>
+      <label class="check"><input type="checkbox" id="setEcho"> Echo guard — ignore my mic while others talk (for laptop speakers)</label>
+      <label>Speech model
+        <select id="setWhisper">
+          <option value="tiny.en">tiny.en — fastest, lowest accuracy</option>
+          <option value="base.en">base.en — recommended for this laptop</option>
+          <option value="small.en">small.en — more accurate, slower</option>
+          <option value="distil-small.en">distil-small.en — accurate &amp; fast</option>
+          <option value="base">base — multilingual</option>
+          <option value="small">small — multilingual</option>
+          <option value="large-v3-turbo">large-v3-turbo — needs a strong GPU</option>
+        </select>
+      </label>
+      <label>Language <input id="setLang" placeholder="en (blank = auto-detect)"></label>
+    </section>
+
+    <section class="card stack">
+      <h2>Behavior</h2>
+      <label class="check"><input type="checkbox" id="setEarly"> Early answers — start answering while they're still talking (fastest; ~1 extra AI request per question)</label>
+      <label class="check"><input type="checkbox" id="setHide"> Hide this window from screen sharing &amp; recordings (Zoom, Teams, Meet and any other app: they see what's behind it, you still see it)</label>
+      <label class="check sub-check"><input type="checkbox" id="setHideTaskbar"> Also hide its taskbar icon, which shows when you share your whole screen. Bring the window back with the show/hide hotkey or the Desktop shortcut</label>
+      <label class="check"><input type="checkbox" id="setTop"> Keep window on top</label>
+      <div class="grid-2">
+        <label>Live context (minutes) <input id="setCtx" type="number" min="1" max="60"></label>
+        <label>Memory snippets per answer <input id="setMem" type="number" min="0" max="20"></label>
+        <label>Hotkey: answer now <input id="setHk1"></label>
+        <label>Hotkey: show/hide window <input id="setHk2"></label>
+      </div>
+      <p class="hint">Hotkey changes apply after restarting the app.</p>
+    </section>
+
+    <section class="card danger-zone" aria-labelledby="resetTitle">
+      <h2 id="resetTitle">Reset program</h2>
+      <p class="hint">Erases everything and starts fresh, like a new install: all past meetings, transcripts, Q&amp;A, notes and documents, every setting, and your AI accounts with their saved API keys. This can't be undone.</p>
+      <div id="resetStep0" class="row">
+        <button id="resetBtn" class="btn btn-danger"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Reset everything…</button>
+      </div>
+      <div id="resetStep1" class="hidden stack inset" role="group" aria-labelledby="resetQ1">
+        <p id="resetQ1" class="warn"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Are you sure? Everything in this program will be permanently deleted.</span></p>
+        <div class="row">
+          <button id="resetYes1" class="btn btn-stop">Yes, continue</button>
+          <button class="btn btn-ghost reset-cancel">No, keep everything</button>
+        </div>
+      </div>
+      <form id="resetStep2" class="hidden stack inset" aria-labelledby="resetQ2" autocomplete="off">
+        <p id="resetQ2" class="warn"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Last check. To confirm, type this code: <strong id="resetCode" class="code"></strong></span></p>
+        <label>Confirmation code <input id="resetInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 digits"></label>
+        <div class="row">
+          <button type="submit" id="resetYes2" class="btn btn-stop" disabled>Yes, reset everything</button>
+          <button type="button" class="btn btn-ghost reset-cancel">Cancel</button>
+        </div>
+        <p id="resetMsg" class="hint" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">Ultimator Meeting Companion</h2>
+      <p class="hint">Made by <strong>Afzal</strong></p>
+    </section>
+
+    <div class="sticky-save">
+      <button id="saveSettings" class="btn btn-primary">Save settings</button>
+      <span id="saveMsg" class="hint" role="status"></span>
+    </div>
+  </main>
+
+  <dialog id="appDialog" class="app-dialog" aria-labelledby="appDialogMsg">
+    <p id="appDialogMsg"></p>
+    <div class="row">
+      <button type="button" id="appDialogCancel" class="btn btn-ghost">Cancel</button>
+      <button type="button" id="appDialogOk" class="btn btn-primary">OK</button>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
